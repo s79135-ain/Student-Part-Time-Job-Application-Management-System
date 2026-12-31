@@ -158,3 +158,20 @@ body {
   .sidebar { border-right: none; border-bottom: 1px solid var(--pth-border); }
   .app-content { padding: 20px; }
 }
+
+.hero-img {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.company-logo {
+  width: 72px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.auth-card {
+  max-width: 440px;
+}
+
