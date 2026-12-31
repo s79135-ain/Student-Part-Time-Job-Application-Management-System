@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PartTime Hub - Home & Jobs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="public.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="#" class="sidebar-brand" onclick="go('home'); return false;">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#1e3a5f"/>
+          <path d="M9 13H23V22H9V13Z" stroke="#ffffff" stroke-width="2"/>
+          <path d="M13 13V10H19V13" stroke="#93c5fd" stroke-width="2"/>
+        </svg> PARTTIME HUB
+      </a>
+      <nav id="sideLinks" class="d-flex flex-column"></nav>
+      <a href="#" class="sidebar-link sidebar-logout d-none" id="btnLogout">Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-content">
+      <div class="top-auth-bar">
+        <div id="pTopGuest" class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="openAuth('signup')">Sign Up</button>
+          <button type="button" class="btn btn-pth btn-sm" onclick="openAuth('login')">Log In</button>
+        </div>
+        <div id="pTopUser" class="d-none small text-muted fw-semibold"></div>
+      </div>
+
+      <div id="pGlobalAlert" class="alert d-none"></div>
+
+      <!-- PAGE 1: Home -->
+      <section id="view-home" class="page-view active">
+        <div class="row align-items-center g-4 mb-5">
+          <div class="col-lg-7">
+            <h1 class="fw-bold mb-2">Find Your Part-Time Job with PartTime Hub</h1>
+            <p class="text-muted mb-4">Discover student-friendly opportunities, apply online, and track your application status.</p>
+            <form id="pHomeSearch" class="row g-2 align-items-end">
+              <div class="col-sm-6">
+                <label for="pHomeKw" class="form-label small fw-semibold mb-1">Search jobs</label>
+                <input type="text" id="pHomeKw" class="form-control" placeholder="Job title or keyword">
+              </div>
+              <div class="col-sm-4">
+                <label for="pHomeLoc" class="form-label small fw-semibold mb-1">Location</label>
+                <select id="pHomeLoc" class="form-select">
+                  <option value="">All locations</option>
+                  <option value="Kuala Terengganu">Kuala Terengganu</option>
+                  <option value="Kuala Nerus">Kuala Nerus</option>
+                  <option value="Gong Badak">Gong Badak</option>
+                  <option value="Marang">Marang</option>
+                  <option value="Dungun">Dungun</option>
+                  <option value="Kemaman">Kemaman</option>
+                </select>
+              </div>
+              <div class="col-sm-2 d-grid">
+                <button type="submit" class="btn btn-pth">Search</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <div class="img-placeholder" style="height:210px;">PartTime Hub</div>
+          </div>
+        </div>
+
+        <h2 class="h5 fw-bold mb-3">Featured Vacancies</h2>
+        <div id="pFeatured" class="row g-3"></div>
+
+        <section id="about" class="mt-5 pt-4 border-top">
+          <h2 class="h5 fw-bold mb-2">About PartTime Hub</h2>
+          <p class="text-muted mb-0">
+            PartTime Hub is a centralised student part-time job application management system that helps students search for flexible vacancies, apply online, and track application status in one place. Employers can post vacancies, review student applicants, and update application statuses easily.
+          </p>
+        </section>
+      </section>
+
+      <!-- PAGE 2: Job Listings -->
+      <section id="view-jobs" class="page-view">
+        <div class="row g-4">
+          <aside class="col-md-3">
+            <div class="card bg-light">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Filter Jobs</h2>
+                <div class="mb-3">
+                  <div class="small fw-semibold mb-1">Job Type</div>
+                  <div class="form-check">
+                    <input class="form-check-input pft" type="checkbox" value="Part-time" id="pt1">
+                    <label class="form-check-label small" for="pt1">Part-time</label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="small fw-semibold mb-1">Location</div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Kuala Terengganu" id="pl1"><label class="form-check-label small" for="pl1">Kuala Terengganu</label></div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Kuala Nerus" id="pl2"><label class="form-check-label small" for="pl2">Kuala Nerus</label></div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Gong Badak" id="pl3"><label class="form-check-label small" for="pl3">Gong Badak</label></div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Marang" id="pl4"><label class="form-check-label small" for="pl4">Marang</label></div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Dungun" id="pl5"><label class="form-check-label small" for="pl5">Dungun</label></div>
+                  <div class="form-check"><input class="form-check-input pfl" type="checkbox" value="Kemaman" id="pl6"><label class="form-check-label small" for="pl6">Kemaman</label></div>
+                </div>
+                <div>
+                  <div class="small fw-semibold mb-1">Category</div>
+                  <div class="form-check"><input class="form-check-input pfc" type="checkbox" value="Food & Beverage" id="pc1"><label class="form-check-label small" for="pc1">Food &amp; Beverage</label></div>
+                  <div class="form-check"><input class="form-check-input pfc" type="checkbox" value="Retail" id="pc2"><label class="form-check-label small" for="pc2">Retail</label></div>
+                  <div class="form-check"><input class="form-check-input pfc" type="checkbox" value="Events" id="pc3"><label class="form-check-label small" for="pc3">Events</label></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <div class="col-md-9">
+            <form id="pFilterForm" class="input-group mb-3">
+              <input type="text" id="pFilterKw" class="form-control" placeholder="Search jobs...">
+              <button type="submit" class="btn btn-pth">Search</button>
+            </form>
+            <p id="pJobsCount" class="small fw-semibold text-muted mb-2"></p>
+            <div id="pJobList" class="vstack gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Job Details -->
+      <section id="view-job-details" class="page-view">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="img-placeholder flex-shrink-0" style="width:72px;height:64px;">LOGO</div>
+          <div>
+            <h1 id="pDetTitle" class="h4 fw-bold mb-1"></h1>
+            <p id="pDetMeta" class="text-muted small mb-0"></p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-8">
+            <div class="card">
+              <div class="card-body">
+                <h2 class="h6 fw-bold">Job Description</h2>
+                <p id="pDetDesc" class="mb-3"></p>
+                <h2 class="h6 fw-bold">Responsibilities</h2>
+                <ul id="pDetResp" class="mb-3"></ul>
+                <h2 class="h6 fw-bold">Requirements</h2>
+                <ul id="pDetReq" class="mb-0"></ul>
+              </div>
+            </div>
+          </div>
+          <aside class="col-md-4">
+            <div class="card bg-light">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Job Summary</h2>
+                <p class="small mb-2"><strong>Employer:</strong> <span id="pSumEmp"></span></p>
+                <p class="small mb-2"><strong>Type:</strong> <span id="pSumType"></span></p>
+                <p class="small mb-2"><strong>Shift:</strong> <span id="pSumSched"></span></p>
+                <p class="small mb-2"><strong>Pay Rate:</strong> <span id="pSumPay"></span></p>
+                <p class="small mb-3"><strong>Location:</strong> <span id="pSumLoc"></span></p>
+                <button type="button" id="pApplyNow" class="btn btn-pth w-100">Apply Now</button>
+                <p id="pAppliedNote" class="small text-success text-center mt-2 mb-0 d-none">Already Applied</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PAGE 4: Register / Log In -->
+      <section id="view-register" class="page-view">
+        <div class="mx-auto w-100" style="max-width:440px;">
+          <div id="pAuthAlert" class="alert d-none"></div>
+          <div class="card">
+            <ul class="nav nav-tabs nav-fill">
+              <li class="nav-item">
+                <button id="btnTabUp" class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#pTabUp" type="button">Sign Up</button>
+              </li>
+              <li class="nav-item">
+                <button id="btnTabIn" class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#pTabIn" type="button">Log In</button>
+              </li>
+            </ul>
+            <div class="card-body tab-content p-4">
+              <div class="tab-pane fade show active" id="pTabUp">
+                <h1 class="h5 fw-bold text-center mb-2">Create an Account</h1>
+                <div class="d-flex justify-content-center gap-4 mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pRegRole" id="prS" value="student" checked>
+                    <label class="form-check-label small fw-semibold" for="prS">Student</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pRegRole" id="prE" value="employer">
+                    <label class="form-check-label small fw-semibold" for="prE">Employer</label>
+                  </div>
+                </div>
+
+                <!-- Student Sign Up -->
+                <form id="pSignUpStudent">
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Full Name *</label><input type="text" id="pRegName" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Student ID *</label><input type="text" id="pRegStudentId" class="form-control" placeholder="e.g. S79135" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Student Email *</label><input type="email" id="pRegEmail" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Password *</label><input type="password" id="pRegPass" class="form-control" minlength="6" required></div>
+                  <div class="mb-3"><label class="form-label small fw-semibold mb-1">Confirm Password *</label><input type="password" id="pRegConf" class="form-control" minlength="6" required></div>
+                  <button type="submit" class="btn btn-pth w-100">Sign Up as Student</button>
+                </form>
+
+                <!-- Employer Sign Up -->
+                <form id="pSignUpEmployer" class="d-none">
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Company Name *</label><input type="text" id="pEmpName" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Company Email *</label><input type="email" id="pEmpEmail" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Company Phone *</label><input type="tel" id="pEmpPhone" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Company Address *</label><input type="text" id="pEmpAddress" class="form-control" required></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">SSM No. (Optional)</label><input type="text" id="pEmpSsm" class="form-control"></div>
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Password *</label><input type="password" id="pEmpPass" class="form-control" minlength="6" required></div>
+                  <div class="mb-3"><label class="form-label small fw-semibold mb-1">Confirm Password *</label><input type="password" id="pEmpConf" class="form-control" minlength="6" required></div>
+                  <button type="submit" class="btn btn-pth w-100">Sign Up as Employer</button>
+                </form>
+              </div>
+
+              <!-- Log In Tab -->
+              <div class="tab-pane fade" id="pTabIn">
+                <h1 class="h5 fw-bold text-center mb-3">Log In</h1>
+                <form id="pLogInForm">
+                  <div class="mb-2"><label class="form-label small fw-semibold mb-1">Email</label><input type="email" id="pLogEmail" class="form-control" required></div>
+                  <div class="mb-3"><label class="form-label small fw-semibold mb-1">Password</label><input type="password" id="pLogPass" class="form-control" required>
+  <div class="text-end mt-1">
+    <a href="#" class="small text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotModal">Forgot Password?</a>
+  </div>
+</div>
+                  <button type="submit" class="btn btn-pth w-100">Log In</button>
+                  <p class="small text-muted mt-3 mb-0">
+  			<strong>Demo accounts</strong> (password: <code>123456</code>):<br>
+  			<strong>Students:</strong><br>
+  			Student A: <code>studenta@ocean.umt.edu.my</code><br>
+  			Student B: <code>studentb@ocean.umt.edu.my</code><br>
+  			Student C: <code>studentc@ocean.umt.edu.my</code><br>
+  			<strong>Employers:</strong><br>
+  			Campus Cafe: <code>hr@campuscafe.my</code><br>
+  			City Retail: <code>hr@cityretail.my</code><br>
+  			Events Team: <code>hr@eventsteam.my</code>
+		 </p>
+
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container-fluid px-4 d-flex flex-wrap gap-2 align-items-center">
+      <strong class="text-dark">PartTime Hub</strong>
+      <span>|</span><a href="#about" onclick="goAbout(); return false;">About</a>
+      <span>|</span><a href="mailto:support@parttimehub.my">Contact</a>
+      <span>|</span><a href="https://www.umt.edu.my/" target="_blank" rel="noopener noreferrer">Help</a>
+    </div>
+  </footer>
+
+<!-- Modal Forgot Password -->
+<div class="modal fade" id="forgotModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header py-2">
+        <h2 class="modal-title fs-6 fw-bold">Reset Password</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div id="pForgotAlert" class="alert d-none"></div>
+        <form id="pForgotForm">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold mb-1">Registered Email *</label>
+            <input type="email" id="pForgotEmail" class="form-control" placeholder="e.g. studenta@ocean.umt.edu.my" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold mb-1">New Password *</label>
+            <input type="password" id="pForgotNewPass" class="form-control" minlength="6" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold mb-1">Confirm New Password *</label>
+            <input type="password" id="pForgotConfPass" class="form-control" minlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-pth w-100">Reset Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="public.js"></script>
+</body>
+</html>

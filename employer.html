@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PartTime Hub - Employer Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="employer.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#1e3a5f"/>
+          <path d="M9 13H23V22H9V13Z" stroke="#ffffff" stroke-width="2"/>
+          <path d="M13 13V10H19V13" stroke="#93c5fd" stroke-width="2"/>
+        </svg> PARTTIME HUB
+      </a>
+      <nav id="sideLinks" class="d-flex flex-column"></nav>
+      <a href="#" class="sidebar-link sidebar-logout" id="btnLogout">Log Out</a>
+    </aside>
+
+    <main class="app-content">
+      <div class="top-auth-bar">
+        <div id="pTopUser" class="small text-muted fw-semibold"></div>
+      </div>
+
+      <!-- PAGE 9: Employer Dashboard -->
+      <section id="view-dashboard" class="page-view active">
+        <h1 class="h3 fw-bold mb-1">Employer Dashboard</h1>
+        <p id="pEmpGreeting" class="text-muted mb-4"></p>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4"><div class="card bg-light"><div class="card-body"><div class="small text-muted fw-semibold">Total Vacancies</div><div class="fs-2 fw-bold" id="pEmpJobs">00</div></div></div></div>
+          <div class="col-sm-4"><div class="card bg-light"><div class="card-body"><div class="small text-muted fw-semibold">Total Applicants</div><div class="fs-2 fw-bold" id="pEmpApps">00</div></div></div></div>
+          <div class="col-sm-4"><div class="card bg-light"><div class="card-body"><div class="small text-muted fw-semibold">Pending / Review</div><div class="fs-2 fw-bold" id="pEmpPend">00</div></div></div></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 fw-bold mb-0">My Vacancies</h2>
+          <button type="button" class="btn btn-pth btn-sm" onclick="openPostJob(null)">Post Job Vacancy</button>
+        </div>
+        <div id="pEmpVacancies" class="vstack gap-2"></div>
+      </section>
+
+      <!-- PAGE 10: Post / Edit Job Vacancy -->
+      <section id="view-post-job" class="page-view">
+        <h1 id="pPostTitle" class="h3 fw-bold mb-3">Post Job Vacancy</h1>
+        <form id="pPostForm" class="card">
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label small fw-semibold">Job Title *</label><input type="text" id="pJTitle" class="form-control" required></div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Job Category *</label>
+                <select id="pJCat" class="form-select">
+                  <option value="Food & Beverage">Food &amp; Beverage</option>
+                  <option value="Retail">Retail</option>
+                  <option value="Events">Events</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Location *</label>
+                <select id="pJLoc" class="form-select">
+                  <option value="Kuala Terengganu">Kuala Terengganu</option>
+                  <option value="Kuala Nerus">Kuala Nerus</option>
+                  <option value="Gong Badak">Gong Badak</option>
+                  <option value="Marang">Marang</option>
+                  <option value="Dungun">Dungun</option>
+                  <option value="Kemaman">Kemaman</option>
+                </select>
+              </div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Pay Rate *</label><input type="text" id="pJPay" class="form-control" placeholder="RM8/hour" required></div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Working Schedule / Shift *</label>
+                <select id="pJSched" class="form-select">
+                  <option value="Morning Shift">Morning Shift</option>
+                  <option value="Evening Shift">Evening Shift</option>
+                  <option value="Flexible Shifts">Flexible Shifts</option>
+                </select>
+              </div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Application Deadline *</label><input type="date" id="pJDead" class="form-control" value="2027-02-28" required></div>
+              <div class="col-12"><label class="form-label small fw-semibold">Job Description *</label><textarea id="pJDesc" class="form-control" rows="3" required></textarea></div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-outline-secondary" onclick="go('dashboard')">Cancel</button>
+              <button type="submit" id="pPubBtn" class="btn btn-pth">Publish Vacancy</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- PAGE 11: Review Applicants -->
+      <section id="view-review" class="page-view">
+        <h1 class="h3 fw-bold mb-3">Review Applicants</h1>
+        <form id="pAppSearchForm" class="row g-2 mb-3">
+          <div class="col-sm-4"><select id="pVacFilter" class="form-select"></select></div>
+          <div class="col-sm-6"><input type="text" id="pAppSearch" class="form-control" placeholder="Search applicant..."></div>
+          <div class="col-sm-2 d-grid"><button type="submit" class="btn btn-pth">Search</button></div>
+        </form>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light">
+              <tr><th>Applicant</th><th>Job Position</th><th>Date Applied</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="pAppTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE 12: Applicant Review Details -->
+      <section id="view-applicant-review" class="page-view">
+        <a href="#" class="small text-decoration-none d-inline-block mb-2" onclick="go('review');return false;">&larr; Back to Review Applicants</a>
+        <h1 class="h3 fw-bold mb-3">Applicant Details</h1>
+        <div id="pRevAlert" class="alert d-none"></div>
+        <div class="row g-4">
+          <div class="col-md-8">
+            <div class="card bg-light">
+              <div class="card-body">
+                <p class="mb-2"><strong>Name:</strong> <span id="pRevName"></span></p>
+                <p class="mb-2"><strong>Student ID:</strong> <span id="pRevId"></span></p>
+                <p class="mb-2"><strong>Applied For:</strong> <span id="pRevJob"></span></p>
+                <p class="mb-2"><strong>Date Applied:</strong> <span id="pRevDate"></span></p>
+                <p class="mb-2"><strong>Contact:</strong> <span id="pRevPhone"></span></p>
+                <p class="mb-2"><strong>Email:</strong> <span id="pRevEmail"></span></p>
+                <p class="mb-3"><strong>Availability:</strong> <span id="pRevAvail"></span></p>
+                <h2 class="h6 fw-bold mb-2">Supporting Documents</h2>
+                <div class="card">
+                  <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center gap-2">
+                    <span id="pRevRes" class="small fw-semibold"></span>
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="openApplicantPdf()">Open PDF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="col-md-4">
+            <div class="card">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-2">Update Status</h2>
+                <p class="small mb-3">Current: <span id="pRevBadge" class="badge"></span></p>
+                <form id="pUpdStatusForm">
+                  <div class="form-check mb-2"><input class="form-check-input" type="radio" name="pDec" id="pdAcc" value="Accepted" required><label class="form-check-label small" for="pdAcc">Accept</label></div>
+                  <div class="form-check mb-3"><input class="form-check-input" type="radio" name="pDec" id="pdRej" value="Rejected" required><label class="form-check-label small" for="pdRej">Reject</label></div>
+                  <button type="submit" class="btn btn-pth w-100">Update Status</button>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PDF Resume Viewer Modal -->
+  <div class="modal fade" id="pdfModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header py-2">
+          <h2 class="modal-title fs-6 fw-bold" id="pdfModalTitle">Applicant Resume (PDF)</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <iframe id="pPdfFrame" title="Resume PDF Preview" style="width:100%;height:70vh;border:0;"></iframe>
+        </div>
+        <div class="modal-footer py-2">
+          <a id="pPdfNewTab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-pth btn-sm">Open in New Tab</a>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container-fluid px-4 d-flex gap-2 align-items-center">
+      <strong class="text-dark">PartTime Hub</strong>
+      <span>|</span><a href="index.html#about">About</a>
+      <span>|</span><a href="mailto:support@parttimehub.my">Contact</a>
+      <span>|</span><a href="https://www.umt.edu.my/" target="_blank" rel="noopener noreferrer">Help</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="employer.js"></script>
+</body>
+</html>
