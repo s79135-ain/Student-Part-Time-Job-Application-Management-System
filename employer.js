@@ -75,10 +75,15 @@ function openApplicantPdf() {
 }
 
 function renderSidebar(activePage) {
-  const links = [["dashboard", "Dashboard"], ["post-job", "Post Job Vacancy"], ["review", "Review Applicants"]];
-  document.getElementById("sideLinks").innerHTML = links.map(([id, label]) => {
+  const links = [
+    ["dashboard", "Dashboard", "dashboard.png"],
+    ["post-job", "Post Job Vacancy", "post.png"],
+    ["review", "Review Applicants", "user.png"]
+  ];
+  document.getElementById("sideLinks").innerHTML = links.map(([id, label, icon]) => {
     const act = activePage === id || (id === "review" && activePage === "applicant-review");
-    return `<a href="#" class="sidebar-link ${act ? "active" : ""}" onclick="go('${id}');return false;">${label}</a>`;
+    const iconTag = `<img src="icons/${icon}" alt="" width="16" height="16" class="me-2">`;
+    return `<a href="#" class="sidebar-link ${act ? "active" : ""}" onclick="go('${id}');return false;">${iconTag}${label}</a>`;
   }).join("");
   document.getElementById("pTopUser").textContent = `Employer: ${session.email}`;
 }

@@ -20,7 +20,9 @@
         </svg> PARTTIME HUB
       </a>
       <nav id="sideLinks" class="d-flex flex-column"></nav>
-      <a href="#" class="sidebar-link sidebar-logout d-none" id="btnLogout">Log Out</a>
+      <a href="#" class="sidebar-link sidebar-logout d-none" id="btnLogout">
+  <img src="icons/logout.png" alt="" width="16" height="16" class="me-2"> Log Out
+</a>
     </aside>
 
     <!-- Main Content -->
@@ -64,7 +66,7 @@
             </form>
           </div>
           <div class="col-lg-5">
-            <div class="img-placeholder" style="height:210px;">PartTime Hub</div>
+            <img src="images/hero-work.jpg" alt="Student part-time job" class="img-fluid rounded border" style="height:210px; width:100%; object-fit:cover;">
           </div>
         </div>
 
@@ -125,7 +127,7 @@
       <!-- PAGE 3: Job Details -->
       <section id="view-job-details" class="page-view">
         <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="img-placeholder flex-shrink-0" style="width:72px;height:64px;">LOGO</div>
+	<img src="images/company-logo.png" alt="Company Logo" class="rounded border flex-shrink-0" style="width:72px; height:64px; object-fit:cover;">
           <div>
             <h1 id="pDetTitle" class="h4 fw-bold mb-1"></h1>
             <p id="pDetMeta" class="text-muted small mb-0"></p>
@@ -150,9 +152,18 @@
                 <h2 class="h6 fw-bold mb-3">Job Summary</h2>
                 <p class="small mb-2"><strong>Employer:</strong> <span id="pSumEmp"></span></p>
                 <p class="small mb-2"><strong>Type:</strong> <span id="pSumType"></span></p>
-                <p class="small mb-2"><strong>Shift:</strong> <span id="pSumSched"></span></p>
-                <p class="small mb-2"><strong>Pay Rate:</strong> <span id="pSumPay"></span></p>
-                <p class="small mb-3"><strong>Location:</strong> <span id="pSumLoc"></span></p>
+                <p class="small mb-2">
+                  <img src="icons/clock.png" alt="Hours" width="15" height="15" class="me-1">
+                  <strong>Shift:</strong> <span id="pSumSched"></span>
+                </p>
+                <p class="small mb-2">
+                  <img src="icons/salary.png" alt="Salary" width="15" height="15" class="me-1">
+                  <strong>Pay Rate:</strong> <span id="pSumPay"></span>
+                </p>
+                <p class="small mb-3">
+                  <img src="icons/location.png" alt="Location" width="15" height="15" class="me-1">
+                  <strong>Location:</strong> <span id="pSumLoc"></span>
+                </p>
                 <button type="button" id="pApplyNow" class="btn btn-pth w-100">Apply Now</button>
                 <p id="pAppliedNote" class="small text-success text-center mt-2 mb-0 d-none">Already Applied</p>
               </div>
@@ -249,6 +260,9 @@
       <span>|</span><a href="#about" onclick="goAbout(); return false;">About</a>
       <span>|</span><a href="mailto:support@parttimehub.my">Contact</a>
       <span>|</span><a href="https://www.umt.edu.my/" target="_blank" rel="noopener noreferrer">Help</a>
+<span class="ms-auto small text-muted">
+      Icons by <a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer">Flaticon</a>
+    </span>
     </div>
   </footer>
 

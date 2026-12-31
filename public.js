@@ -75,26 +75,31 @@ function renderSidebar(activePage) {
   let links = [];
   if (session && session.role === "student") {
     links = [
-      ["student.html#dashboard", "Dashboard"],
-      ["jobs", "Find Jobs"],
-      ["student.html#applications", "My Applications"],
-      ["student.html#profile", "Profile"]
+      ["student.html#dashboard", "Dashboard", "dashboard.png"],
+      ["jobs", "Find Jobs", "search.png"],
+      ["student.html#applications", "My Applications", "briefcase.png"],
+      ["student.html#profile", "Profile", "user.png"]
     ];
   } else if (session && session.role === "employer") {
     links = [
-      ["employer.html#dashboard", "Dashboard"],
-      ["employer.html#post-job", "Post Job Vacancy"],
-      ["employer.html#review", "Review Applicants"]
+      ["employer.html#dashboard", "Dashboard", "dashboard.png"],
+      ["employer.html#post-job", "Post Job Vacancy", "post.png"],
+      ["employer.html#review", "Review Applicants", "user.png"]
     ];
   } else {
-    links = [["home", "Home"], ["jobs", "Find Jobs"], ["about", "About"]];
+    links = [
+      ["home", "Home", "home.png"],
+      ["jobs", "Find Jobs", "search.png"],
+      ["about", "About", "about.png"]
+    ];
   }
 
-  document.getElementById("sideLinks").innerHTML = links.map(([target, label]) => {
-    if (target.includes(".html")) return `<a href="${target}" class="sidebar-link">${label}</a>`;
-    if (target === "about") return `<a href="#about" class="sidebar-link" onclick="goAbout();return false;">${label}</a>`;
+  document.getElementById("sideLinks").innerHTML = links.map(([target, label, icon]) => {
+    const iconTag = `<img src="icons/${icon}" alt="" width="16" height="16" class="me-2">`;
+    if (target.includes(".html")) return `<a href="${target}" class="sidebar-link">${iconTag}${label}</a>`;
+    if (target === "about") return `<a href="#about" class="sidebar-link" onclick="goAbout();return false;">${iconTag}${label}</a>`;
     const act = activePage === target || (target === "jobs" && activePage === "job-details");
-    return `<a href="#" class="sidebar-link ${act ? "active" : ""}" onclick="go('${target}');return false;">${label}</a>`;
+    return `<a href="#" class="sidebar-link ${act ? "active" : ""}" onclick="go('${target}');return false;">${iconTag}${label}</a>`;
   }).join("");
 
   document.getElementById("btnLogout").classList.toggle("d-none", !session);
@@ -104,7 +109,6 @@ function renderSidebar(activePage) {
     document.getElementById("pTopUser").textContent = `${session.role === "employer" ? "Employer" : "Student"}: ${session.email}`;
   }
 }
-
 function go(page) {
   document.getElementById("pGlobalAlert").classList.add("d-none");
   document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
@@ -135,14 +139,19 @@ function render() {
   jobs = getData("pth_jobs", DEFAULT_JOBS);
   apps = getData("pth_apps", DEFAULT_APPS);
 
-  // Featured Jobs (Home)
+ // Featured Jobs (Home)
   document.getElementById("pFeatured").innerHTML = jobs.slice(0, 3).map(j => `
     <div class="col-md-4">
       <div class="card card-hover h-100">
         <div class="card-body d-flex flex-column">
           <h3 class="h6 fw-bold mb-1">${j.title}</h3>
-          <p class="text-muted small mb-1">${j.employer} &bull; ${j.pay}</p>
-          <p class="text-muted small mb-3">${j.schedule}</p>
+          <p class="text-muted small mb-1">${j.employer}</p>
+          <p class="text-muted small mb-1">
+            <img src="icons/salary.png" alt="Pay" width="14" height="14" class="me-1">${j.pay}
+          </p>
+          <p class="text-muted small mb-3">
+            <img src="icons/clock.png" alt="Hours" width="14" height="14" class="me-1">${j.schedule}
+          </p>
           <button class="btn btn-outline-secondary btn-sm mt-auto align-self-start" onclick="openJob(${j.id})">View Details</button>
         </div>
       </div>
@@ -170,7 +179,11 @@ function render() {
         <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div>
             <h3 class="h6 fw-bold mb-1">${j.title} &mdash; ${j.employer}</h3>
-            <p class="text-muted small mb-0">${j.location} &bull; ${j.schedule} &bull; ${j.pay}</p>
+            <p class="text-muted small mb-0 d-flex flex-wrap gap-3">
+              <span><img src="icons/location.png" alt="Location" width="14" height="14" class="me-1">${j.location}</span>
+              <span><img src="icons/clock.png" alt="Hours" width="14" height="14" class="me-1">${j.schedule}</span>
+              <span><img src="icons/salary.png" alt="Pay" width="14" height="14" class="me-1">${j.pay}</span>
+            </p>
           </div>
           <button class="btn btn-outline-secondary btn-sm" onclick="openJob(${j.id})">View Details</button>
         </div>

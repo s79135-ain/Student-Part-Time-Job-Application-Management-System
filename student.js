@@ -21,14 +21,15 @@ const badgeClass = s => {
 
 function renderSidebar(activePage) {
   const links = [
-    ["dashboard", "Dashboard"],
-    ["index.html#jobs", "Find Jobs"],
-    ["applications", "My Applications"],
-    ["profile", "Profile"]
+    ["dashboard", "Dashboard", "dashboard.png"],
+    ["index.html#jobs", "Find Jobs", "search.png"],
+    ["applications", "My Applications", "briefcase.png"],
+    ["profile", "Profile", "user.png"]
   ];
-  document.getElementById("sideLinks").innerHTML = links.map(([id, label]) => {
-    if (id.includes(".html")) return `<a href="${id}" class="sidebar-link">${label}</a>`;
-    return `<a href="#" class="sidebar-link ${activePage === id ? "active" : ""}" onclick="go('${id}');return false;">${label}</a>`;
+  document.getElementById("sideLinks").innerHTML = links.map(([id, label, icon]) => {
+    const iconTag = `<img src="icons/${icon}" alt="" width="16" height="16" class="me-2">`;
+    if (id.includes(".html")) return `<a href="${id}" class="sidebar-link">${iconTag}${label}</a>`;
+    return `<a href="#" class="sidebar-link ${activePage === id ? "active" : ""}" onclick="go('${id}');return false;">${iconTag}${label}</a>`;
   }).join("");
   document.getElementById("pTopUser").textContent = `Student: ${session.email}`;
 }
